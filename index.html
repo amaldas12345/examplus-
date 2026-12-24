@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExamPlus | Study Smart, Score High</title>
+<style>
+:root{--navy:#071b43;--blue:#0757c8;--gold:#ffca18;--ink:#10213d;--muted:#60708a}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;color:var(--ink);background:#f5f8fd}
+header{background:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px max(4%,calc((100% - 1200px)/2));gap:18px;box-shadow:0 2px 14px #0b245012;position:sticky;top:0;z-index:2}
+.logo{font-size:25px;font-weight:900;color:#101a2b}.logo span{color:var(--blue)}.tag{font-size:11px;color:var(--muted);display:block}
+nav{display:flex;gap:18px;align-items:center}a{color:inherit;text-decoration:none}button,.btn{border:0;border-radius:10px;background:var(--blue);color:white;padding:12px 18px;font-weight:750;cursor:pointer}
+input,select{padding:12px;border:1px solid #d7e0ee;border-radius:10px;width:100%;font:inherit}
+.wrap{max-width:1200px;margin:auto;padding:26px 20px}
+.hero{background:linear-gradient(110deg,#06183d,#073e8b);color:white;border-radius:22px;padding:48px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;overflow:hidden}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.04;margin:8px 0 16px}.hero h1 span{color:var(--gold)}.hero p{font-size:18px;color:#e1ebff;line-height:1.6}.hero .price{color:var(--gold);font-weight:900}
+.hero-art{align-self:center;text-align:center;font-size:70px;line-height:1.5}
+.section-title{font-size:27px;margin:34px 0 18px}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}
+.cat,.course{background:white;border:1px solid #e1e9f4;border-radius:16px;padding:18px;box-shadow:0 5px 18px #0b24500a}
+.cat strong{display:block;margin:8px 0}.cat small{color:var(--muted)}
+.toolbar{display:flex;gap:12px;margin:18px 0}.toolbar input{max-width:450px}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.course .icon{font-size:30px;background:#eaf2ff;border-radius:12px;padding:12px;display:inline-block}
+.course h3{margin:12px 0 6px}.course p{color:var(--muted);min-height:42px}.buyrow{display:flex;justify-content:space-between;align-items:center;margin-top:15px}.price{font-size:22px;font-weight:900}
+.notice{background:#eaf2ff;padding:15px;border-radius:12px;color:#21436f;margin-top:24px;font-size:14px}
+footer{text-align:center;padding:35px;color:var(--muted)}
+@media(max-width:850px){.categories{grid-template-columns:repeat(2,1fr)}.courses{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding:30px}.hero-art{font-size:40px}nav{display:none}}
+@media(max-width:560px){.courses{grid-template-columns:1fr}.toolbar{flex-direction:column}.wrap{padding:18px 14px}}
+</style>
+</head>
+<body>
+<header><a href="#" class="logo">🎓 Exam<span>Plus</span><span class="tag">Study Smart, Score High</span></a><nav><a href="#home">Home</a><a href="#categories">All Exams</a><a href="#courses">PDF Store</a><a href="#help">Help</a></nav><button onclick="alert('Student login will be connected after backend setup.')">Login / Register</button></header>
+<main class="wrap" id="home">
+<section class="hero"><div><b>YOUR EXAM PREPARATION PARTNER</b><h1>Prepare Better.<br><span>Score Higher.</span></h1><p>Important Questions, Previous Year Papers, Model Papers and Practice Sets — organised by exam and subject.</p><p class="price">₹500 per subject</p><a class="btn" href="#courses" style="display:inline-block;background:var(--gold);color:#17213b">Browse PDFs →</a></div><div class="hero-art">📚<br>JEE · UPSC · SSC<br>CBSE · AHSEC · Banking</div></section>
+<h2 class="section-title" id="categories">Explore Exam Categories</h2>
+<section class="categories">
+<div class="cat">⚙️<strong>Engineering Entrance</strong><small>JEE Main · JEE Advanced</small></div>
+<div class="cat">🏛️<strong>Civil Services</strong><small>UPSC Prelims · UPSC Mains</small></div>
+<div class="cat">📘<strong>Class 10 Board</strong><small>CBSE Class 10 · SEBA Class 10</small></div>
+<div class="cat">🎓<strong>Class 12 Board</strong><small>CBSE Class 12 · AHSEC Class 12</small></div>
+<div class="cat">🏢<strong>Government Exams</strong><small>SSC Exams · Banking Exams</small></div>
+</section>
+<h2 class="section-title" id="courses">Popular PDF Subjects</h2>
+<div class="toolbar"><input id="search" placeholder="Search exam, subject or course…" oninput="render()"><select id="filter" onchange="render()"><option value="">All categories</option><option>JEE</option><option>UPSC</option><option>CBSE 10</option><option>SEBA 10</option><option>CBSE 12</option><option>AHSEC 12</option><option>SSC</option><option>Banking</option></select></div>
+<section class="courses" id="courseList"></section>
+<div class="notice" id="help"><b>How it works:</b> Choose a subject → pay ₹500 → access its PDF. This starter version is a design preview; secure login, payment verification and protected PDF downloads must be connected before accepting real payments.</div>
+</main>
+<footer>© <span id="year"></span> ExamPlus. All rights reserved. · Use only study materials you own or have permission to distribute.</footer>
+<script>
+const courses=[
+["JEE","JEE Main Physics","PYQ · Important Questions · Practice Sets","⚛️"],
+["JEE","JEE Main Chemistry","PYQ · Chapter-wise Questions","🧪"],
+["JEE","JEE Main Mathematics","PYQ · Model Practice Sets","📐"],
+["JEE","JEE Advanced Physics","Advanced-level practice questions","🚀"],
+["JEE","JEE Advanced Chemistry","Concept and problem sets","🧬"],
+["JEE","JEE Advanced Mathematics","Topic-wise problem sets","📏"],
+["UPSC","UPSC Prelims General Studies","PYQ · Mock Tests · Answer Keys","🏛️"],
+["UPSC","UPSC Prelims CSAT","Practice questions and solutions","📝"],
+["UPSC","UPSC Mains GS Papers","Answer-writing practice · Model questions","📚"],
+["UPSC","UPSC Mains Essay","Essay topics and practice material","✍️"],
+["CBSE 10","CBSE Class 10 Mathematics","Important Questions · Sample Papers","📘"],
+["CBSE 10","CBSE Class 10 Science","Chapter-wise questions · PYQ","🔬"],
+["SEBA 10","SEBA Class 10 Mathematics","Important Questions · Model Papers","📗"],
+["SEBA 10","SEBA Class 10 General Science","Chapter-wise practice","🧪"],
+["CBSE 12","CBSE Class 12 Physics","Important Questions · Sample Papers","⚡"],
+["CBSE 12","CBSE Class 12 Chemistry","PYQ · Model Papers","🧫"],
+["CBSE 12","CBSE Class 12 Mathematics","Chapter-wise practice","📐"],
+["AHSEC 12","AHSEC Class 12 Physics","Important Questions · Model Papers","⚛️"],
+["AHSEC 12","AHSEC Class 12 Chemistry","PYQ · Practice Sets","🧪"],
+["AHSEC 12","AHSEC Class 12 Mathematics","Chapter-wise questions","📏"],
+["SSC","SSC CGL","PYQ · Quant · Reasoning · English","🏢"],
+["SSC","SSC CHSL","Practice Sets · Previous Papers","📄"],
+["Banking","Banking Quantitative Aptitude","Practice questions and solutions","🏦"],
+["Banking","Banking Reasoning & English","Topic-wise practice sets","📖"]
+];
+function render(){let q=document.getElementById('search').value.toLowerCase(),f=document.getElementById('filter').value;let list=courses.filter(c=>(!f||c[0]===f)&&c.slice(1).join(' ').toLowerCase().includes(q));document.getElementById('courseList').innerHTML=list.map(c=>`<article class="course"><span class="icon">${c[3]}</span><h3>${c[1]}</h3><p>${c[2]}</p><div class="buyrow"><span class="price">₹500</span><button onclick="buy('${c[1].replace(/'/g,"\\'")}')">Buy PDF</button></div></article>`).join('')||'<p>No matching subjects found.</p>'}
+function buy(name){alert('Selected: '+name+'\\n\\nPayment is not connected yet. Do not collect payments until a secure payment gateway and verified PDF delivery are configured.');}
+document.getElementById('year').textContent=new Date().getFullYear();render();
+</script>
+</body></html>
